@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dumqxawbix7eu"]
+
+[ext_resource type="Script" uid="uid://dbntba74ykv7t" path="res://Scenes/Car.cs" id="1_go66d"]
+[ext_resource type="Texture2D" uid="uid://ded8huv3lr1a7" path="res://graphics/cars/yellow.png" id="1_wqo35"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uoj53"]
+size = Vector2(22, 18)
+
+[node name="Area2D" type="Area2D" unique_id=576159969]
+collision_layer = 4
+collision_mask = 10
+script = ExtResource("1_go66d")
+
+[node name="Car" type="Sprite2D" parent="." unique_id=1523241959]
+texture = ExtResource("1_wqo35")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1196710983]
+shape = SubResource("RectangleShape2D_uoj53")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1013744716]
+rect = Rect2(-10, -5, 20, 12)
+
+[connection signal="body_entered" from="." to="." method="_OnBodyEntered"]

@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cndcwlh6odjq8"]
+
+[ext_resource type="Script" uid="uid://y3jtjp1ugury" path="res://Scenes/Game.cs" id="1_3dryh"]
+[ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://extsf3fngk8l" path="res://Scenes/player.tscn" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://cxw7fl7d5w0fr" path="res://Scenes/obstacles.tscn" id="3_wrm1d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrm1d"]
+size = Vector2(676, 20)
+
+[node name="Game" type="Node2D" unique_id=532758840]
+script = ExtResource("1_3dryh")
+
+[node name="Map" type="Sprite2D" parent="." unique_id=735385125]
+position = Vector2(-1, 0)
+scale = Vector2(1.7526041, 1)
+texture = ExtResource("1_ebmjs")
+
+[node name="Boundary" type="Node2D" parent="." unique_id=977257461]
+
+[node name="LeftBorder" type="StaticBody2D" parent="Boundary" unique_id=1865360921 groups=["Map_Boundary"]]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/LeftBorder" unique_id=186998017]
+position = Vector2(-347, -6)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_wrm1d")
+
+[node name="RightBorder" type="StaticBody2D" parent="Boundary" unique_id=1953035804 groups=["Map_Boundary"]]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/RightBorder" unique_id=2103732953]
+position = Vector2(346, -3)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_wrm1d")
+
+[node name="TopBorder" type="StaticBody2D" parent="Boundary" unique_id=1955238348 groups=["Map_Boundary"]]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/TopBorder" unique_id=1102322919]
+position = Vector2(-1, -331)
+shape = SubResource("RectangleShape2D_wrm1d")
+
+[node name="BottomBorder" type="StaticBody2D" parent="Boundary" unique_id=60187825 groups=["Map_Boundary"]]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/BottomBorder" unique_id=625600117]
+position = Vector2(-5, 331)
+shape = SubResource("RectangleShape2D_wrm1d")
+
+[node name="FinishLine" type="Area2D" parent="Boundary" unique_id=1953346202]
+position = Vector2(2, -22)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Boundary/FinishLine" unique_id=62792250]
+position = Vector2(3.9999995, 45)
+scale = Vector2(0.99747753, 1.0464181)
+polygon = PackedVector2Array(-337, -146, 331, -149, 332, -314, -335, -317)
+
+[node name="Timer" type="Node" parent="." unique_id=870304290]
+
+[node name="CarTimer" type="Timer" parent="Timer" unique_id=971483589]
+autostart = true
+
+[node name="Objects" type="Node2D" parent="." unique_id=217099910]
+
+[node name="Player" parent="Objects" unique_id=1768570907 instance=ExtResource("2_qxrlw")]
+position = Vector2(-181, 215)
+
+[node name="Obstacles" parent="Objects" unique_id=750115383 instance=ExtResource("3_wrm1d")]
+position = Vector2(-60, 212)
+
+[node name="CarStartPositions" type="Node2D" parent="." unique_id=1326162564]
+
+[node name="Marker2D" type="Marker2D" parent="CarStartPositions" unique_id=2071837448]
+position = Vector2(-317, -2)
+
+[node name="Marker2D2" type="Marker2D" parent="CarStartPositions" unique_id=719503440]
+position = Vector2(-316, -24)
+
+[node name="Marker2D3" type="Marker2D" parent="CarStartPositions" unique_id=1334445266]
+position = Vector2(-316, -54)
+
+[node name="Marker2D4" type="Marker2D" parent="CarStartPositions" unique_id=1700437761]
+position = Vector2(319, -97)
+
+[node name="Marker2D5" type="Marker2D" parent="CarStartPositions" unique_id=1202262195]
+position = Vector2(319, -116)
+
+[node name="Marker2D7" type="Marker2D" parent="CarStartPositions" unique_id=1699850376]
+position = Vector2(318, 92)
+
+[node name="Marker2D8" type="Marker2D" parent="CarStartPositions" unique_id=1545058037]
+position = Vector2(-312, 115)
+
+[node name="Marker2D9" type="Marker2D" parent="CarStartPositions" unique_id=391630143]
+position = Vector2(-311, 141)
+
+[node name="Marker2D10" type="Marker2D" parent="CarStartPositions" unique_id=5197367]
+position = Vector2(-312, 162)
+
+[connection signal="body_entered" from="Boundary/FinishLine" to="." method="_OnArea2DBodyEntered"]
+[connection signal="timeout" from="Timer/CarTimer" to="." method="_OnCarTimerTimeout"]
