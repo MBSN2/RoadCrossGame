@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://y3jtjp1ugury" path="res://Scenes/Game.cs" id="1_3dryh"]
 [ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://extsf3fngk8l" path="res://Scenes/player.tscn" id="2_qxrlw"]
-[ext_resource type="PackedScene" uid="uid://cxw7fl7d5w0fr" path="res://Scenes/obstacles.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://cxw7fl7d5w0fr" path="res://Scenes/tree.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://nnwofcvq1is1" path="res://Scenes/Box.tscn" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://yvnsxsmnj485" path="res://Scenes/bench.tscn" id="6_i6g32"]
+[ext_resource type="FontFile" uid="uid://hqpa84d2dqvp" path="res://fonts/Better VCR 9.0.1.ttf" id="7_1l0tm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrm1d"]
 size = Vector2(676, 20)
@@ -15,12 +18,15 @@ script = ExtResource("1_3dryh")
 position = Vector2(-1, 0)
 scale = Vector2(1.7526041, 1)
 texture = ExtResource("1_ebmjs")
+metadata/_edit_lock_ = true
 
 [node name="Boundary" type="Node2D" parent="." unique_id=977257461]
+metadata/_edit_lock_ = true
 
 [node name="LeftBorder" type="StaticBody2D" parent="Boundary" unique_id=1865360921 groups=["Map_Boundary"]]
 collision_layer = 8
 collision_mask = 0
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/LeftBorder" unique_id=186998017]
 position = Vector2(-347, -6)
@@ -30,6 +36,7 @@ shape = SubResource("RectangleShape2D_wrm1d")
 [node name="RightBorder" type="StaticBody2D" parent="Boundary" unique_id=1953035804 groups=["Map_Boundary"]]
 collision_layer = 8
 collision_mask = 0
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/RightBorder" unique_id=2103732953]
 position = Vector2(346, -3)
@@ -39,6 +46,7 @@ shape = SubResource("RectangleShape2D_wrm1d")
 [node name="TopBorder" type="StaticBody2D" parent="Boundary" unique_id=1955238348 groups=["Map_Boundary"]]
 collision_layer = 8
 collision_mask = 0
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/TopBorder" unique_id=1102322919]
 position = Vector2(-1, -331)
@@ -47,6 +55,7 @@ shape = SubResource("RectangleShape2D_wrm1d")
 [node name="BottomBorder" type="StaticBody2D" parent="Boundary" unique_id=60187825 groups=["Map_Boundary"]]
 collision_layer = 8
 collision_mask = 0
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/BottomBorder" unique_id=625600117]
 position = Vector2(-5, 331)
@@ -54,35 +63,56 @@ shape = SubResource("RectangleShape2D_wrm1d")
 
 [node name="FinishLine" type="Area2D" parent="Boundary" unique_id=1953346202]
 position = Vector2(2, -22)
+metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Boundary/FinishLine" unique_id=62792250]
 position = Vector2(3.9999995, 45)
 scale = Vector2(0.99747753, 1.0464181)
 polygon = PackedVector2Array(-337, -146, 331, -149, 332, -314, -335, -317)
 
-[node name="Timer" type="Node" parent="." unique_id=870304290]
+[node name="Timers" type="Node" parent="." unique_id=870304290]
 
-[node name="CarTimer" type="Timer" parent="Timer" unique_id=971483589]
+[node name="CarTimer" type="Timer" parent="Timers" unique_id=971483589]
+wait_time = 0.25
+autostart = true
+
+[node name="ScoreTimer" type="Timer" parent="Timers" unique_id=109002732]
 autostart = true
 
 [node name="Objects" type="Node2D" parent="." unique_id=217099910]
+y_sort_enabled = true
 
 [node name="Player" parent="Objects" unique_id=1768570907 instance=ExtResource("2_qxrlw")]
 position = Vector2(-181, 215)
 
-[node name="Obstacles" parent="Objects" unique_id=750115383 instance=ExtResource("3_wrm1d")]
+[node name="Tree1" parent="Objects" unique_id=750115383 instance=ExtResource("3_wrm1d")]
 position = Vector2(-60, 212)
+
+[node name="Tree2" parent="Objects" unique_id=1140762812 instance=ExtResource("3_wrm1d")]
+position = Vector2(-85, 228)
+
+[node name="Tree3" parent="Objects" unique_id=60084809 instance=ExtResource("3_wrm1d")]
+position = Vector2(-252, 222)
+
+[node name="Tree4" parent="Objects" unique_id=1518661742 instance=ExtResource("3_wrm1d")]
+position = Vector2(-299, 211)
+
+[node name="Box1" parent="Objects" unique_id=15138030 instance=ExtResource("5_wowpa")]
+position = Vector2(-245, 65)
+
+[node name="Bench1" parent="Objects" unique_id=1823664649 instance=ExtResource("6_i6g32")]
+position = Vector2(-20, 32)
 
 [node name="CarStartPositions" type="Node2D" parent="." unique_id=1326162564]
 
 [node name="Marker2D" type="Marker2D" parent="CarStartPositions" unique_id=2071837448]
-position = Vector2(-317, -2)
+position = Vector2(-321, 3)
 
 [node name="Marker2D2" type="Marker2D" parent="CarStartPositions" unique_id=719503440]
-position = Vector2(-316, -24)
+position = Vector2(-321, -24)
 
 [node name="Marker2D3" type="Marker2D" parent="CarStartPositions" unique_id=1334445266]
-position = Vector2(-316, -54)
+position = Vector2(-320, -52)
 
 [node name="Marker2D4" type="Marker2D" parent="CarStartPositions" unique_id=1700437761]
 position = Vector2(319, -97)
@@ -94,13 +124,28 @@ position = Vector2(319, -116)
 position = Vector2(318, 92)
 
 [node name="Marker2D8" type="Marker2D" parent="CarStartPositions" unique_id=1545058037]
-position = Vector2(-312, 115)
+position = Vector2(-318, 114)
 
 [node name="Marker2D9" type="Marker2D" parent="CarStartPositions" unique_id=391630143]
-position = Vector2(-311, 141)
+position = Vector2(-318, 141)
 
 [node name="Marker2D10" type="Marker2D" parent="CarStartPositions" unique_id=5197367]
-position = Vector2(-312, 162)
+position = Vector2(-318, 161)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1010473991]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=15428366]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -39.0
+offset_right = 39.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("7_1l0tm")
+theme_override_font_sizes/font_size = 20
+text = "Score: 0"
 
 [connection signal="body_entered" from="Boundary/FinishLine" to="." method="_OnArea2DBodyEntered"]
-[connection signal="timeout" from="Timer/CarTimer" to="." method="_OnCarTimerTimeout"]
+[connection signal="timeout" from="Timers/CarTimer" to="." method="_OnCarTimerTimeout"]
+[connection signal="timeout" from="Timers/ScoreTimer" to="." method="_OnScoreTimerTimeout"]

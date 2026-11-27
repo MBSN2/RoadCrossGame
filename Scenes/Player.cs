@@ -3,9 +3,10 @@ using System;
 
 public partial class Player : CharacterBody2D
 {
-	Vector2 direction = Vector2.Zero;
 	[Export]
-	int speed = 5000;
+	public float Speed { get; set; } = 2000.0f;
+
+	Vector2 direction = Vector2.Zero;
 	AnimatedSprite2D guy;
 
 	public override void _Ready()
@@ -16,7 +17,7 @@ public partial class Player : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
         direction = Input.GetVector("left", "right", "up", "down");
-        Velocity = direction * speed * (float)delta;
+        Velocity = direction * Speed;
 		MoveAndSlide();
 		Animation();
 

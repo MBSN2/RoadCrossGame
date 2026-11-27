@@ -1,3 +1,14 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Visual Studio / IDE cache
+.vs/
+*.user
+*.useros
+*.userprefs
+*.suo
+
+# .NET build outputs
+bin/
+obj/
