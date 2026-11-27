@@ -9,7 +9,6 @@ public partial class Car : Area2D
 	int speed = 100;
 	Array<Texture2D> colors;
 
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		car = GetNode<Sprite2D>("Car");
@@ -29,7 +28,6 @@ public partial class Car : Area2D
 		car.Texture = colors.PickRandom();
     }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 		Position += direction * speed * (float)delta;

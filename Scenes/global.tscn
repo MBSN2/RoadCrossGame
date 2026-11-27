@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://we5wrcaw1l37"]
+
+[ext_resource type="Script" uid="uid://dy6ob7iyfb356" path="res://Scenes/GlobalData.cs" id="1_koean"]
+
+[node name="GlobalData" type="Node" unique_id=1064532313]
+script = ExtResource("1_koean")

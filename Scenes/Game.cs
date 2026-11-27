@@ -6,31 +6,25 @@ public partial class Game : Node2D
 	private PackedScene car_scene;
 	private Node2D objects;
 	private Label ScoreLabel;
+	private GlobalData globalData;
 	private int score;
 
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		car_scene = GD.Load<PackedScene>("res://scenes/car.tscn");
 		objects = GetNode<Node2D>("Objects");
 		ScoreLabel = GetNode<Label>("CanvasLayer/ScoreLabel");
+		globalData = GetNode<GlobalData>("/root/GlobalData");
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 
 	}
 
-    private void GoToTitle(Node2D body)
-    {
-		GD.Print("collision");
-    }
-
-    public void _OnArea2DBodyEntered(Node2D node)
+	public void _OnFinishArea2DBodyEntered(Node2D node)
 	{
-		GD.Print(node);
-		GD.Print("Body Entered");
+		CallDeferred(nameof(ChangeSceneToTitle));
 	}
 
 	public void _OnCarTimerTimeout()
@@ -42,9 +36,26 @@ public partial class Game : Node2D
 		car.BodyEntered += GoToTitle;
 	}
 
-	public void _OnScoreTimerTimeout()
+    public void _OnScoreTimerTimeout()
 	{
 		++score;
 		ScoreLabel.Text = $"Score: {score}";
+	}
+
+    private void GoToTitle(Node2D body)
+    {
+		if (body.Name == "Player")
+		{
+			CallDeferred(nameof(ChangeSceneToTitle));
+		}
+    }
+
+	private void ChangeSceneToTitle()
+	{
+		GetTree().ChangeSceneToFile("res://Scenes/title.tscn");
+		if (score > globalData.Score)
+		{
+			globalData.Score = score;
+		}
 	}
 } 

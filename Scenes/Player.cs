@@ -4,7 +4,7 @@ using System;
 public partial class Player : CharacterBody2D
 {
 	[Export]
-	public float Speed { get; set; } = 2000.0f;
+	public float Speed { get; set; } = 100.0f;
 
 	Vector2 direction = Vector2.Zero;
 	AnimatedSprite2D guy;

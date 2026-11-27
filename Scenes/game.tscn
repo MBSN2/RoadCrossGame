@@ -11,6 +11,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrm1d"]
 size = Vector2(676, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1l0tm"]
+size = Vector2(671, 20)
+
 [node name="Game" type="Node2D" unique_id=532758840]
 script = ExtResource("1_3dryh")
 
@@ -62,13 +65,13 @@ position = Vector2(-5, 331)
 shape = SubResource("RectangleShape2D_wrm1d")
 
 [node name="FinishLine" type="Area2D" parent="Boundary" unique_id=1953346202]
-position = Vector2(2, -22)
-metadata/_edit_lock_ = true
+position = Vector2(1, -196)
+collision_layer = 0
+collision_mask = 2
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Boundary/FinishLine" unique_id=62792250]
-position = Vector2(3.9999995, 45)
-scale = Vector2(0.99747753, 1.0464181)
-polygon = PackedVector2Array(-337, -146, 331, -149, 332, -314, -335, -317)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/FinishLine" unique_id=248094221]
+position = Vector2(-2, 53)
+shape = SubResource("RectangleShape2D_1l0tm")
 
 [node name="Timers" type="Node" parent="." unique_id=870304290]
 
@@ -146,6 +149,6 @@ theme_override_fonts/font = ExtResource("7_1l0tm")
 theme_override_font_sizes/font_size = 20
 text = "Score: 0"
 
-[connection signal="body_entered" from="Boundary/FinishLine" to="." method="_OnArea2DBodyEntered"]
+[connection signal="body_entered" from="Boundary/FinishLine" to="." method="_OnFinishArea2DBodyEntered"]
 [connection signal="timeout" from="Timers/CarTimer" to="." method="_OnCarTimerTimeout"]
 [connection signal="timeout" from="Timers/ScoreTimer" to="." method="_OnScoreTimerTimeout"]
